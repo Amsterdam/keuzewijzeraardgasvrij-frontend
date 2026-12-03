@@ -20,7 +20,7 @@ export const FIELD_TOOLTIPS = {
     },
   ],
   mechanischeVentilatieAanwezig: plainTooltip(
-    "Dit is een systeem dat automatisch binnenlucht afvoert uit ruimtes zoals de keuken, badkamer en het toilet. Verse lucht komt binnen via roosters of ramen, of via de mechanische ventilatie.",
+    'Klik op "Ja" als meer dan 50% van het gebouw mechanische ventilatie heeft. Dit is een systeem dat automatisch binnenlucht afvoert uit ruimtes zoals de keuken, badkamer en het toilet. Verse lucht komt binnen via roosters of ramen, of via de mechanische ventilatie.',
   ),
   vloerverwarmingAanwezig: plainTooltip(
     'Klik op "Ja" als meer dan 50% van het gebouw vloerverwarming heeft.',
@@ -32,7 +32,7 @@ export const FIELD_TOOLTIPS = {
     "Denk aan ruimte in de woningen voor bijvoorbeeld een warmtepomp of afleverset van een warmtenet. Deze past soms op de plek van de huidige cv-ketel, maar kan ook meer ruimte nodig hebben. Weet u dit niet voor elke woning apart? Geef dan een gemiddelde inschatting over alle woningen in het gebouw.",
   ),
   beschikbareCollectieveRuimteBinnenM2: plainTooltip(
-    "Denk aan gemeenschappelijke (technische) ruimtes die niet bij een individuele woning horen, zoals een berging, kelder of stookruimte. Deze ruimte kan gebruikt worden voor bijvoorbeeld een collectieve warmtepomp of een gezamenlijke afleverset.",
+    "Denk aan een gemeenschappelijke (technische) ruimte die niet bij een individuele woning hoort, zoals een berging, kelder of stookruimte. De ruimte moet aaneengesloten zijn en kan gebruikt worden voor bijvoorbeeld een collectieve warmtepomp of een gezamenlijke afleverset.",
   ),
   beschikbareCollectieveRuimteDakM2: plainTooltip(
     "Het gaat om ruimte in de tuin, op het dak of aan de gevel voor apparatuur die buiten staat, bijvoorbeeld collectieve buitenunits van warmtepompen. Deze oppervlakte moet aaneengesloten zijn: losse kleine plekjes bij elkaar opgeteld tellen niet mee.",
@@ -41,7 +41,10 @@ export const FIELD_TOOLTIPS = {
     "Het gaat om beschikbare eigen grond rond het gebouw waarin geboord kan worden, bijvoorbeeld voor bodemlussen. Dit kan tuin zijn of ander onbebouwd terrein.",
   ),
   wtwAanwezig: plainTooltip(
-    "Dit is een systeem dat warmte uit afgevoerde lucht hergebruikt om binnenkomende lucht voor te verwarmen. Hierdoor gaat minder warmte verloren en wordt energie bespaard.",
+    'Klik op "Ja" als meer dan 50% van het gebouw een warmte-terugwin-installatie heeft. Dit is een systeem dat warmte uit afgevoerde lucht hergebruikt om binnenkomende lucht voor te verwarmen. Hierdoor gaat minder warmte verloren en wordt energie bespaard.',
+  ),
+  tapwaterOpGas: plainTooltip(
+    'Klik op "Ja" als meer dan 50% van het water wordt verwarmd met gas.',
   ),
   kokenOpGas: plainTooltip(
     'Klik op "Ja" als meer dan 50% van het gebouw kookt met gas.',
@@ -98,4 +101,30 @@ export function getFieldTooltip(
   return (FIELD_TOOLTIPS as Partial<Record<keyof FormValues, TooltipContent>>)[
     key
   ];
+}
+
+/**
+ * Gasverbruik tooltip, extended with the average gas usage for the
+ * postcode area when the prefill API returned it.
+ */
+export function getGasverbruikTooltip(
+  gemiddeldPerAansluiting?: number | null,
+): TooltipContent {
+  if (gemiddeldPerAansluiting == null) {
+    return FIELD_TOOLTIPS.gasverbruikVveTotaal;
+  }
+  const gemiddeld = Math.round(gemiddeldPerAansluiting).toLocaleString("nl-NL");
+  return FIELD_TOOLTIPS.gasverbruikVveTotaal.map((block) =>
+    block.type === "list"
+      ? {
+          ...block,
+          items: [
+            ...block.items,
+            [
+              `In uw postcodegebied is het gemiddelde gasverbruik ${gemiddeld} m³ per aansluiting per jaar. U kunt dit vermenigvuldigen met het aantal woningen om het totale gasverbruik van uw VvE in te schatten.`,
+            ],
+          ],
+        }
+      : block,
+  );
 }

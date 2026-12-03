@@ -77,6 +77,17 @@ export function ResultsCard({ result, index }: Props) {
         )}
       </Row>
 
+      {isDynamicResult && result.redenen_niet_mogelijk?.length > 0 && (
+        <div className="ams-mb-s">
+          <Heading level={4}>Deze techniek is niet mogelijk vanwege:</Heading>
+          <UnorderedList>
+            {result.redenen_niet_mogelijk.map((reden) => (
+              <UnorderedList.Item key={reden}>{reden}</UnorderedList.Item>
+            ))}
+          </UnorderedList>
+        </div>
+      )}
+
       <Paragraph className={hasTuinOfVergunningTekst ? undefined : "ams-mb-m"}>
         {result.beschrijving}
       </Paragraph>
@@ -149,19 +160,6 @@ export function ResultsCard({ result, index }: Props) {
                     </span>
                   </Link>
                 </Paragraph>
-              </div>
-            )}
-
-            {result.redenen_niet_mogelijk?.length > 0 && (
-              <div className="ams-mb-l">
-                <Heading level={4}>
-                  Deze techniek is niet mogelijk vanwege:
-                </Heading>
-                <UnorderedList>
-                  {result.redenen_niet_mogelijk.map((reden) => (
-                    <UnorderedList.Item key={reden}>{reden}</UnorderedList.Item>
-                  ))}
-                </UnorderedList>
               </div>
             )}
 

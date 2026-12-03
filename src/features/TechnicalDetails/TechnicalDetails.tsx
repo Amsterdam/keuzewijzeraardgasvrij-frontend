@@ -1,4 +1,5 @@
 import { Grid, Paragraph } from "@amsterdam/design-system-react";
+import { useMemo } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { apiClient } from "@/api";
@@ -29,16 +30,26 @@ export default function TechnicalDetails({
 }: Props) {
   const bagId = address?.adresseerbaarobject_id;
 
-  const prefillQuery = useQuery<Partial<FormValues>, Error>({
+  const prefillQuery = useQuery<PrefillResponse, Error>({
     queryKey: ["calculation-inputs-prefill", bagId],
-    queryFn: async () => {
-      const data = await apiClient.get<PrefillResponse>(
-        `/calculation-inputs/prefill/${bagId}/`,
-      );
-      return mapPrefillResponse(data);
-    },
+    queryFn: () =>
+      apiClient.get<PrefillResponse>(`/calculation-inputs/prefill/${bagId}/`),
     enabled: !!bagId && !savedValues, // skip if user already navigated back
   });
+
+  const prefillValues = useMemo(
+    () =>
+      prefillQuery.data ? mapPrefillResponse(prefillQuery.data) : undefined,
+    [prefillQuery.data],
+  );
+
+  // The prefill total is the postcode average multiplied by the number of
+  // homes, so dividing gives back the average per connection.
+  const { gasverbruik_vve_totaal, aantal_woningen } = prefillQuery.data ?? {};
+  const gasverbruikPerAansluiting =
+    gasverbruik_vve_totaal != null && aantal_woningen
+      ? gasverbruik_vve_totaal / aantal_woningen
+      : undefined;
 
   const mutation = useMutation<CalculationResult[], Error, FormValues>({
     mutationFn: (data) =>
@@ -75,7 +86,8 @@ export default function TechnicalDetails({
       <TechnicalForm
         mutation={mutation}
         savedValues={savedValues}
-        prefillValues={prefillQuery.data}
+        prefillValues={prefillValues}
+        gasverbruikPerAansluiting={gasverbruikPerAansluiting}
       />
     </>
   );
