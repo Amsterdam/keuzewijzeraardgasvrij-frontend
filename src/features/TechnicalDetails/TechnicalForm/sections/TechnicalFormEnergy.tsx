@@ -7,9 +7,13 @@ import {
 } from "../formConstants";
 import type { FormValues } from "../technicalFormSchema";
 import { AdsLabelWithTooltip, TooltipBlocks } from "@/components";
-import { FIELD_TOOLTIPS } from "../fieldTooltips";
+import { FIELD_TOOLTIPS, getGasverbruikTooltip } from "../fieldTooltips";
 
-export function TechnicalFormEnergy() {
+type Props = {
+  gasverbruikPerAansluiting?: number | null;
+};
+
+export function TechnicalFormEnergy({ gasverbruikPerAansluiting }: Props) {
   return (
     <>
       <Heading level={3}>Energetische gegevens</Heading>
@@ -20,8 +24,11 @@ export function TechnicalFormEnergy() {
         className="no-padding-inline align-items-end"
       >
         <Grid.Cell span={DEFAULT_SPAN}>
-          <SelectControl<FormValues>
+          <AdsLabelWithTooltip
             label="Wordt het water in het gebouw verwarmd met gas?"
+            content={<TooltipBlocks content={FIELD_TOOLTIPS.tapwaterOpGas} />}
+          />
+          <SelectControl<FormValues>
             name="tapwaterOpGas"
             options={DEFAULT_OPTIONS_BOOLEAN}
             registerOptions={{ required: true }}
@@ -46,7 +53,9 @@ export function TechnicalFormEnergy() {
           <AdsLabelWithTooltip
             label="Totaal gasverbruik van de VvE (m³)"
             content={
-              <TooltipBlocks content={FIELD_TOOLTIPS.gasverbruikVveTotaal} />
+              <TooltipBlocks
+                content={getGasverbruikTooltip(gasverbruikPerAansluiting)}
+              />
             }
           />
           <TextInputControl<FormValues>

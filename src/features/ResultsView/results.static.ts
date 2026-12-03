@@ -32,7 +32,7 @@ export const staticResults: CalculationResult[] = [
     redenen_score: [],
   },
   {
-    naam: "Geothermie",
+    naam: "Diepe geothermie",
     beschrijving:
       "Geothermie is alleen geschikt voor hele wijken of steden. Het is duur en ingewikkeld om aan te leggen.",
     is_mogelijk: false,

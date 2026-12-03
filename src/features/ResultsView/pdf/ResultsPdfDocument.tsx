@@ -350,6 +350,20 @@ function ResultCard({
         <Text style={styles.cardTitle}>{result.naam}</Text>
       </View>
 
+      {isDynamicResult && result.redenen_niet_mogelijk?.length > 0 && (
+        <>
+          <Text style={styles.detailHeading}>
+            Deze techniek is niet mogelijk vanwege:
+          </Text>
+          {result.redenen_niet_mogelijk.map((reden) => (
+            <View key={reden} style={styles.listItem}>
+              <Text style={styles.listItemBullet}>•</Text>
+              <Text style={styles.listItemText}>{reden}</Text>
+            </View>
+          ))}
+        </>
+      )}
+
       <Text style={styles.paragraph}>{result.beschrijving}</Text>
 
       {isDynamicResult && (
@@ -407,20 +421,6 @@ function ResultCard({
               >
                 {result.beschrijving_url_title || result.beschrijving_url}
               </Link>
-            </>
-          )}
-
-          {result.redenen_niet_mogelijk?.length > 0 && (
-            <>
-              <Text style={styles.detailHeading}>
-                Deze techniek is niet mogelijk vanwege:
-              </Text>
-              {result.redenen_niet_mogelijk.map((reden) => (
-                <View key={reden} style={styles.listItem}>
-                  <Text style={styles.listItemBullet}>•</Text>
-                  <Text style={styles.listItemText}>{reden}</Text>
-                </View>
-              ))}
             </>
           )}
 

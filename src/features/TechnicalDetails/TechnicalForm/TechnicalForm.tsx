@@ -22,12 +22,15 @@ type Props = {
   savedValues?: Partial<FormValues>;
   /** Values fetched from the prefill API for the selected address. Only used if there are no savedValues. */
   prefillValues?: Partial<FormValues>;
+  /** Average gas usage per connection in the postcode area, from the prefill API. */
+  gasverbruikPerAansluiting?: number | null;
 };
 
 export default function TechnicalForm({
   mutation,
   savedValues,
   prefillValues,
+  gasverbruikPerAansluiting,
 }: Props) {
   const searchParams = new URLSearchParams(window.location.search);
 
@@ -71,7 +74,9 @@ export default function TechnicalForm({
         />
       )}
       <TechnicalFormBuilding />
-      <TechnicalFormEnergy />
+      <TechnicalFormEnergy
+        gasverbruikPerAansluiting={gasverbruikPerAansluiting}
+      />
       <TechnicalFormWishes />
       <ActionGroup>
         <Button type="submit">Volgende stap</Button>
