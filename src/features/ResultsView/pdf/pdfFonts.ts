@@ -14,6 +14,10 @@ import amsterdamSansBoldItalic from "@/assets/fonts/AmsterdamSans-BoldItalic.ttf
 export const AMSTERDAM_SANS_FONT_FAMILY = "Amsterdam Sans";
 export const FALLBACK_FONT_FAMILY = "Helvetica";
 
+// react-pdf hyphenates by English rules, which breaks Dutch words in the wrong
+// place ("verwarmingso-plossing"), so words are kept whole.
+Font.registerHyphenationCallback((word) => [word]);
+
 let registerPromise: Promise<void> | undefined;
 
 /**
