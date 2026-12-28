@@ -3,8 +3,8 @@
  * Used by the website and by the PDF export.
  */
 export const WELCOME_INTRO_PARAGRAPHS = [
-  "Deze keuzewijzer geeft u een eerste richting voor een aardgasvrije warmteoplossing voor uw VvE-gebouw. In twee stappen krijgt u een indicatie van de best passende technieken voor uw VvE.",
-  "Deze keuzewijzer geeft u een eerste richting voor een aardgasvrije warmteoplossing voor uw VvE-gebouw. In twee stappen krijgt u een indicatie van de best passende technieken voor uw VvE. U vult in stap één de adresgegevens van uw gebouw in. In stap twee krijgt u een aantal vragen over de VvE, over het energiegebruik en over de wensen van de VvE. Op basis daarvan vergelijkt de tool verschillende technieken met elkaar, zoals warmtepompen, een warmtenet en andere duurzame systemen. Daarna ziet u meteen welke warmtesystemen het beste bij uw gebouw passen en welke minder geschikt lijken.",
+  "Deze keuzewijzer geeft u een eerste richting voor een aardgasvrije warmteoplossing voor uw VvE-gebouw. In drie stappen krijgt u een indicatie van de best passende technieken voor uw VvE.",
+  "U vult in stap één de adresgegevens van uw gebouw in. In stap twee krijgt u een aantal vragen over de VvE, over het energiegebruik en over de wensen van de VvE. Op basis daarvan vergelijkt de tool verschillende technieken met elkaar, zoals warmtepompen, een warmtenet en andere duurzame systemen. Daarna ziet u meteen welke warmtesystemen het beste bij uw gebouw passen en welke minder geschikt lijken.",
 ];
 
 export const WELCOME_UITKOMST_HEADING = "Hoe gebruikt u de uitkomst?";
